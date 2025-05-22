@@ -55,7 +55,7 @@ const PreviewModal = memo(function PreviewModal({
         isSelected={false}
         onSelect={() => {}}
         onContextMenu={() => {}}
-        onAddComponent={() => {}}
+        onAddComponent={() => component}
       >
         {component.children && component.children.length > 0
           ? renderComponents(component.children)
