@@ -1,0 +1,70 @@
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../node_modules/.prisma/client"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN 
+  USER
+}
+
+model User {
+  id   String @id @default(uuid())
+  username String?
+  clerkId  String  @unique
+  role   UserRole  @default(USER)
+  email String  @unique
+  image String?
+  websites Website[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt  
+}
+
+model Website {
+  id   String @id  @default(uuid())
+  name  String
+  userId    String
+  user      User       @relation(fields: [userId], references: [id])
+  description String
+  type  String
+  image String
+  pages Page[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model  Page {
+  id   String  @id  @default(uuid())
+
+  name String
+  description  String
+  image String
+  websiteId  String
+  website  Website @relation(fields: [websiteId], references: [id])
+  
+  editor Editor?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Editor {
+  id   String  @id @default(uuid())
+  content  Json
+
+  pageId    String      @unique
+  page      Page        @relation(fields: [pageId], references: [id])
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+}
